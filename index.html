@@ -1,1295 +1,504 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Christopher Kwawa Chisi — Data Analyst & ML Engineer</title>
-<meta name="description" content="Portfolio of Christopher Kwawa Chisi — Data Analyst, Junior Data Scientist, MSc Applied Data Science, Malawi." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christopher Kwawa Chisi | Data Scientist and Development Economist</title>
+<meta name="description" content="Christopher Kwawa Chisi: data scientist, development economist and youth leader in Lilongwe, Malawi. MSc Applied Data Science candidate at LUANAR.">
+<meta property="og:title" content="Christopher Kwawa Chisi">
+<meta property="og:description" content="Data scientist, development economist and youth leader based in Lilongwe, Malawi.">
+<meta property="og:image" content="assets/profile.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='black'/><text x='50%' y='58%' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='white'>C</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* ═══════════════ DESIGN TOKENS ═══════════════ */
-:root {
-  --bg:        #070B14;
-  --bg2:       #0D1321;
-  --bg3:       #111827;
-  --surface:   rgba(255,255,255,0.04);
-  --border:    rgba(255,255,255,0.08);
-  --cyan:      #00D9FF;
-  --cyan-dim:  rgba(0,217,255,0.12);
-  --amber:     #F59E0B;
-  --amber-dim: rgba(245,158,11,0.12);
-  --green:     #10B981;
-  --text:      #E8EDF5;
-  --muted:     #6B7A99;
-  --display:   'Syne', sans-serif;
-  --mono:      'DM Mono', monospace;
-  --body:      'DM Sans', sans-serif;
-  --ease:      cubic-bezier(0.16,1,0.3,1);
+:root{
+  --ink:#0A0A0A; --paper:#FFFFFF; --grey:#6E6E6E; --soft:#F2F2F2; --line:#D9D9D9; --dline:#2A2A2A;
+  --serif:'Instrument Serif',Georgia,serif; --sans:'Archivo',system-ui,sans-serif;
+  --max:1180px;
 }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 14px;z-index:99}
+.skip:focus{left:8px}
 
-/* ═══════════════ RESET ═══════════════ */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--body);
-  font-size: 16px;
-  line-height: 1.7;
-  overflow-x: hidden;
-}
-a { color: inherit; text-decoration: none; }
-img { display: block; max-width: 100%; }
-ul { list-style: none; }
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;mix-blend-mode:difference;color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.mono{font-family:var(--serif);font-style:italic;font-size:30px;text-decoration:none;letter-spacing:-.5px}
+.links{display:flex;gap:28px;list-style:none;font-size:14px;font-weight:500}
+.links a{text-decoration:none;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:currentColor;transition:width .25s}
+.links a:hover::after{width:100%}
+.menu-btn{display:none;background:none;border:0;color:inherit;font:600 14px var(--sans);cursor:pointer}
 
-/* ═══════════════ NOISE OVERLAY ═══════════════ */
-body::before {
-  content: '';
-  position: fixed; inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-  background-size: 200px 200px;
-  pointer-events: none; z-index: 0; opacity: 0.5;
-}
+/* hero */
+.hero{min-height:100vh;display:grid;align-items:center;padding:110px 0 60px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px;opacity:.7;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .9fr;gap:56px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;border:1px solid var(--ink);border-radius:99px;padding:6px 14px;background:var(--paper)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ink);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.15}}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,10vw,148px);line-height:.88;letter-spacing:-3px;margin:26px 0 24px}
+h1 em{display:block;font-style:italic;padding-left:.55em}
+h1 span{display:block}
+.lede{font-size:clamp(18px,1.6vw,21px);max-width:560px;color:#222}
+.lede b{font-weight:600}
+.cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--ink);transition:background .2s,color .2s}
+.btn.fill{background:var(--ink);color:var(--paper)}
+.btn.fill:hover{background:var(--paper);color:var(--ink)}
+.btn:not(.fill):hover{background:var(--ink);color:var(--paper)}
 
-/* ═══════════════ CURSOR ═══════════════ */
-.cursor {
-  width: 10px; height: 10px;
-  background: var(--cyan);
-  border-radius: 50%;
-  position: fixed; top: 0; left: 0;
-  pointer-events: none; z-index: 9999;
-  transform: translate(-50%,-50%);
-  transition: transform 0.1s, width 0.3s var(--ease), height 0.3s var(--ease), opacity 0.3s;
-  mix-blend-mode: screen;
-}
-.cursor-ring {
-  width: 36px; height: 36px;
-  border: 1px solid rgba(0,217,255,0.4);
-  border-radius: 50%;
-  position: fixed; top: 0; left: 0;
-  pointer-events: none; z-index: 9998;
-  transform: translate(-50%,-50%);
-  transition: transform 0.18s var(--ease), width 0.3s var(--ease), height 0.3s var(--ease);
-}
+.portrait{position:relative;justify-self:center;width:min(420px,80vw);aspect-ratio:1}
+.portrait .photo{position:absolute;inset:14%;border-radius:50%;overflow:hidden;background:var(--ink);box-shadow:0 0 0 10px var(--paper),0 0 0 11px var(--ink)}
+.portrait .photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08);transition:filter .6s}
+.portrait:hover .photo img{filter:grayscale(0)}
+.ring{position:absolute;inset:0;animation:spin 38s linear infinite}
+.ring text{font:600 13.5px var(--sans);letter-spacing:4.5px;text-transform:uppercase;fill:var(--ink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sticker{position:absolute;right:2%;bottom:6%;background:var(--ink);color:var(--paper);border-radius:50%;width:112px;height:112px;display:grid;place-items:center;text-align:center;font-size:12px;line-height:1.2;font-weight:600;transform:rotate(-12deg)}
+.sticker b{display:block;font-family:var(--serif);font-weight:400;font-style:italic;font-size:34px;line-height:1}
 
-/* ═══════════════ SCROLLBAR ═══════════════ */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 2px; }
+/* marquee */
+.marquee{background:var(--ink);color:var(--paper);overflow:hidden;border-block:1px solid var(--ink)}
+.track{display:flex;width:max-content;animation:slide 40s linear infinite}
+.track span{font-family:var(--serif);font-size:38px;padding:14px 0;white-space:nowrap}
+.track span::after{content:"✳";font-family:var(--sans);font-size:20px;margin:0 28px;vertical-align:middle}
+@keyframes slide{to{transform:translateX(-50%)}}
 
-/* ═══════════════ NAV ═══════════════ */
-nav {
-  position: fixed; top: 0; left: 0; right: 0;
-  z-index: 100;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 1.2rem 3rem;
-  background: rgba(7,11,20,0.8);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border);
-  transition: padding 0.3s;
-}
-.nav-logo {
-  font-family: var(--display);
-  font-weight: 800; font-size: 1.1rem;
-  letter-spacing: -0.02em;
-}
-.nav-logo span { color: var(--cyan); }
-.nav-links { display: flex; gap: 2.2rem; }
-.nav-links a {
-  font-family: var(--mono); font-size: 0.78rem;
-  color: var(--muted); letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition: color 0.2s;
-  position: relative;
-}
-.nav-links a::after {
-  content: ''; position: absolute; left: 0; bottom: -3px;
-  width: 0; height: 1px; background: var(--cyan);
-  transition: width 0.3s var(--ease);
-}
-.nav-links a:hover { color: var(--cyan); }
-.nav-links a:hover::after { width: 100%; }
-.nav-cta {
-  font-family: var(--mono); font-size: 0.75rem;
-  padding: 0.5rem 1.2rem;
-  border: 1px solid var(--cyan);
-  color: var(--cyan); border-radius: 2px;
-  letter-spacing: 0.06em; text-transform: uppercase;
-  transition: background 0.2s, color 0.2s;
-}
-.nav-cta:hover { background: var(--cyan); color: var(--bg); }
+/* sections */
+section{padding:120px 0}
+.dark{background:var(--ink);color:var(--paper)}
+.eyebrow{display:flex;align-items:baseline;gap:16px;margin-bottom:44px}
+.eyebrow .n{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--grey)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(46px,6.5vw,92px);line-height:.95;letter-spacing:-2px}
+h2 em{font-style:italic}
+.dark .eyebrow .n{color:#9a9a9a}
 
-/* ═══════════════ HERO ═══════════════ */
-#hero {
-  min-height: 100vh;
-  display: flex; flex-direction: column;
-  justify-content: center; align-items: flex-start;
-  padding: 8rem 3rem 4rem;
-  position: relative;
-  overflow: hidden;
-}
-.hero-grid-bg {
-  position: absolute; inset: 0;
-  background-image:
-    linear-gradient(rgba(0,217,255,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,217,255,0.04) 1px, transparent 1px);
-  background-size: 60px 60px;
-  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
-}
-.hero-glow {
-  position: absolute; top: 20%; right: 10%;
-  width: 500px; height: 500px;
-  background: radial-gradient(circle, rgba(0,217,255,0.12) 0%, transparent 70%);
-  pointer-events: none;
-  animation: pulse 6s ease-in-out infinite;
-}
-.hero-glow2 {
-  position: absolute; bottom: 10%; left: 5%;
-  width: 300px; height: 300px;
-  background: radial-gradient(circle, rgba(245,158,11,0.08) 0%, transparent 70%);
-  pointer-events: none;
-  animation: pulse 8s ease-in-out infinite reverse;
-}
-@keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.6;transform:scale(1.1);} }
+/* about */
+.about{display:grid;grid-template-columns:1fr 1.25fr;gap:64px}
+.about .big{font-family:var(--serif);font-size:clamp(28px,3vw,40px);line-height:1.15}
+.about .big em{font-style:italic;border-bottom:2px solid var(--paper)}
+.about p+p{margin-top:18px}
+.about .body{color:#cfcfcf}
+.about .body b{color:var(--paper);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--dline);margin-top:72px}
+.stat{padding:28px 20px 0 0}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.5vw,64px);line-height:1}
+.stat span{font-size:14px;color:#a8a8a8}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+.chips li{list-style:none;border:1px solid #444;padding:6px 14px;border-radius:99px;font-size:13.5px;color:#ddd}
 
-.hero-tag {
-  font-family: var(--mono); font-size: 0.75rem;
-  color: var(--cyan); letter-spacing: 0.12em; text-transform: uppercase;
-  margin-bottom: 1.2rem;
-  display: flex; align-items: center; gap: 0.6rem;
-  opacity: 0; animation: fadeUp 0.6s var(--ease) 0.2s forwards;
-}
-.hero-tag::before {
-  content: ''; display: block;
-  width: 32px; height: 1px; background: var(--cyan);
-}
-.hero-name {
-  font-family: var(--display);
-  font-size: clamp(3rem, 7vw, 6.5rem);
-  font-weight: 800; line-height: 1;
-  letter-spacing: -0.03em;
-  margin-bottom: 0.4rem;
-  opacity: 0; animation: fadeUp 0.7s var(--ease) 0.35s forwards;
-}
-.hero-name .accent { color: var(--cyan); }
-.hero-subtitle {
-  font-family: var(--display); font-weight: 600;
-  font-size: clamp(1.1rem, 2.5vw, 1.8rem);
-  color: var(--muted);
-  margin-bottom: 1.8rem;
-  opacity: 0; animation: fadeUp 0.7s var(--ease) 0.5s forwards;
-}
-.hero-subtitle .typed-wrap { display: inline; }
-#typed-text { color: var(--amber); }
-.cursor-blink {
-  display: inline-block; width: 2px; height: 1em;
-  background: var(--amber); margin-left: 2px;
-  vertical-align: text-bottom;
-  animation: blink 1s step-end infinite;
-}
-@keyframes blink { 50%{opacity:0;} }
+/* news */
+.news{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1.5px solid var(--ink)}
+.news article{padding:30px 28px 34px 0;border-right:1px solid var(--line)}
+.news article+article{padding-left:28px}
+.news article:last-child{border-right:0}
+.date{font-size:13px;font-weight:600;letter-spacing:.5px;color:var(--grey)}
+.news h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.08;margin:12px 0}
+.news p{font-size:15.5px;color:#333}
 
-.hero-bio {
-  max-width: 520px;
-  font-size: 1rem; color: var(--muted); line-height: 1.8;
-  margin-bottom: 2.4rem;
-  opacity: 0; animation: fadeUp 0.7s var(--ease) 0.65s forwards;
-}
-.hero-bio strong { color: var(--text); }
-.hero-actions {
-  display: flex; gap: 1rem; flex-wrap: wrap;
-  opacity: 0; animation: fadeUp 0.7s var(--ease) 0.8s forwards;
-}
-.btn-primary {
-  font-family: var(--mono); font-size: 0.82rem;
-  padding: 0.8rem 2rem;
-  background: var(--cyan); color: var(--bg);
-  border-radius: 2px; font-weight: 500;
-  letter-spacing: 0.05em; text-transform: uppercase;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,217,255,0.3); }
-.btn-ghost {
-  font-family: var(--mono); font-size: 0.82rem;
-  padding: 0.8rem 2rem;
-  border: 1px solid var(--border); color: var(--muted);
-  border-radius: 2px; letter-spacing: 0.05em; text-transform: uppercase;
-  transition: border-color 0.2s, color 0.2s;
-}
-.btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+/* projects */
+.projects{display:grid;gap:0;border-top:1.5px solid var(--ink)}
+.proj{display:grid;grid-template-columns:90px 1fr 1.1fr;gap:32px;padding:38px 0;border-bottom:1px solid var(--line);align-items:start;transition:background .25s,padding .25s}
+.proj:hover{background:var(--soft);padding-inline:18px}
+.proj .idx{font-family:var(--serif);font-style:italic;font-size:44px;line-height:1}
+.proj h3{font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.3px}
+.proj .tag{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:600;background:var(--ink);color:var(--paper);padding:3px 10px}
+.proj p{font-size:16px;color:#333}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.stack span{font-size:12.5px;border:1px solid var(--ink);padding:2px 9px}
+.plinks{display:flex;gap:18px;margin-top:16px;font-size:14px;font-weight:600}
+.plinks a{text-decoration:none;border-bottom:1.5px solid var(--ink)}
 
-.hero-scroll {
-  position: absolute; bottom: 2.5rem; left: 50%;
-  transform: translateX(-50%);
-  display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
-  opacity: 0; animation: fadeUp 0.7s var(--ease) 1.2s forwards;
-}
-.hero-scroll span { font-family: var(--mono); font-size: 0.65rem; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
-.scroll-line {
-  width: 1px; height: 48px;
-  background: linear-gradient(to bottom, var(--cyan), transparent);
-  animation: scrollDrop 2s ease-in-out infinite;
-}
-@keyframes scrollDrop { 0%,100%{opacity:1;transform:scaleY(1) translateY(0);} 50%{opacity:0.5;transform:scaleY(0.8) translateY(6px);} }
+/* experience */
+.xp{border-top:1px solid var(--dline)}
+.job{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:36px 0;border-bottom:1px solid var(--dline)}
+.job .when{font-size:14px;color:#a8a8a8}
+.job .when b{display:block;color:var(--paper);font-weight:600;font-size:15px;margin-bottom:4px}
+.job h3{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.1}
+.job .org{color:#bdbdbd;font-size:15px;margin:4px 0 14px}
+.job ul{list-style:none}
+.job li{position:relative;padding-left:22px;color:#d6d6d6;font-size:15.5px;margin-top:8px}
+.job li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:1px;background:var(--paper)}
 
-/* ═══════════════ SECTIONS ═══════════════ */
-section { padding: 6rem 3rem; position: relative; }
-.section-label {
-  font-family: var(--mono); font-size: 0.72rem;
-  color: var(--cyan); letter-spacing: 0.14em; text-transform: uppercase;
-  display: flex; align-items: center; gap: 0.8rem;
-  margin-bottom: 0.6rem;
-}
-.section-label::before {
-  content: ''; display: block;
-  width: 24px; height: 1px; background: var(--cyan);
-}
-.section-title {
-  font-family: var(--display); font-weight: 800;
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  letter-spacing: -0.03em; line-height: 1.1;
-  margin-bottom: 3.5rem;
-}
-.section-title em { color: var(--cyan); font-style: normal; }
+/* education */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{border:1.5px solid var(--ink);padding:34px;position:relative}
+.card .lvl{font-size:12.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.card h3{font-family:var(--serif);font-weight:400;font-size:38px;line-height:1.05;margin:14px 0 6px}
+.card .school{color:#444;font-size:15px}
+.card .yr{position:absolute;top:30px;right:30px;font-family:var(--serif);font-style:italic;font-size:22px}
+.card .stack{margin-top:22px}
+.card.inv{background:var(--ink);color:var(--paper)}
+.card.inv .school{color:#bbb}
+.card.inv .stack span{border-color:#555}
 
-/* ═══════════════ ABOUT ═══════════════ */
-#about { background: var(--bg2); }
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5rem; align-items: start;
-}
-.about-photo-wrap {
-  position: relative;
-}
-.about-photo-frame {
-  position: relative; display: inline-block;
-}
-.about-photo-frame::before {
-  content: '';
-  position: absolute; top: 16px; left: 16px;
-  right: -16px; bottom: -16px;
-  border: 1px solid var(--cyan); border-radius: 4px;
-  opacity: 0.4;
-}
-.about-photo {
-  width: 100%; max-width: 360px;
-  aspect-ratio: 3/4; object-fit: cover;
-  border-radius: 4px;
-  filter: grayscale(20%) contrast(1.05);
-}
-.about-photo-placeholder {
-  width: 100%; max-width: 360px;
-  aspect-ratio: 3/4;
-  background: linear-gradient(135deg, var(--bg3) 0%, #0A1628 100%);
-  border-radius: 4px;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center; gap: 1rem;
-  border: 1px solid var(--border);
-}
-.about-photo-placeholder .initials {
-  font-family: var(--display); font-size: 5rem; font-weight: 800;
-  color: var(--cyan); opacity: 0.6;
-}
-.about-photo-placeholder span {
-  font-family: var(--mono); font-size: 0.7rem;
-  color: var(--muted); letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.about-stat-pills {
-  display: flex; gap: 0.8rem; margin-top: 1.5rem; flex-wrap: wrap;
-}
-.stat-pill {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 40px;
-  padding: 0.4rem 1rem;
-  font-family: var(--mono); font-size: 0.7rem;
-  color: var(--muted);
-}
-.stat-pill strong { color: var(--cyan); }
+/* certificates as tickets */
+.tickets{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ticket{position:relative;background:var(--paper);color:var(--ink);padding:26px 26px 22px;display:flex;flex-direction:column;min-height:200px;
+  -webkit-mask:radial-gradient(circle 12px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 12px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat;transition:transform .25s}
+.ticket:hover{transform:translateY(-4px) rotate(-.4deg)}
+.ticket .yr{font-family:var(--serif);font-style:italic;font-size:22px}
+.ticket h3{font-size:18px;font-weight:700;line-height:1.25;margin-top:8px}
+.ticket .by{font-size:14px;color:#555;margin-top:auto;padding-top:16px;border-top:1.5px dashed var(--ink)}
+.ticket.hl{background:#1c1c1c;color:var(--paper);outline:1.5px solid var(--paper)}
+.ticket.hl .by{color:#bbb;border-color:var(--paper)}
+.ticket .badge{position:absolute;top:22px;right:22px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:1px solid currentColor;padding:2px 8px}
 
-.about-content p { color: var(--muted); font-size: 1.0rem; line-height: 1.85; margin-bottom: 1.2rem; }
-.about-content p strong { color: var(--text); }
-.skills-grid {
-  margin-top: 2rem;
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-  gap: 0.6rem;
-}
-.skill-tag {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  padding: 0.5rem 0.7rem;
-  font-family: var(--mono); font-size: 0.72rem;
-  color: var(--muted); text-align: center;
-  transition: border-color 0.2s, color 0.2s, background 0.2s;
-}
-.skill-tag:hover { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-dim); }
+/* github */
+.repos{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1.5px solid var(--ink);border-left:1px solid var(--line)}
+.repo{padding:24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;display:flex;flex-direction:column;min-height:150px;transition:background .2s,color .2s}
+.repo:hover{background:var(--ink);color:var(--paper)}
+.repo b{font-size:17px}
+.repo p{font-size:14px;color:inherit;opacity:.75;margin-top:6px;flex:1}
+.repo small{font-size:12.5px;font-weight:600;margin-top:12px}
+.gh-note{margin-top:20px;font-size:15px}
 
-/* ═══════════════ PROJECTS ═══════════════ */
-#projects { background: var(--bg); }
-.projects-bento {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  grid-template-rows: auto;
-  gap: 1.2rem;
-}
-/* EmpowerBros — large featured */
-.proj-card:nth-child(1) { grid-column: span 7; }
-/* CARP-E */
-.proj-card:nth-child(2) { grid-column: span 5; }
-/* DHS */
-.proj-card:nth-child(3) { grid-column: span 5; }
-/* SMARTEX */
-.proj-card:nth-child(4) { grid-column: span 7; }
+/* contact */
+.contact h2{font-size:clamp(56px,9vw,140px)}
+.contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;margin-top:56px}
+.clist{list-style:none;border-top:1px solid var(--dline)}
+.clist a{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--dline);text-decoration:none;font-size:19px;transition:padding .25s}
+.clist a:hover{padding-left:12px}
+.clist small{color:#9a9a9a;font-size:13px;display:block}
+form{display:grid;gap:14px}
+label{font-size:13px;font-weight:600;color:#bbb}
+input,textarea{width:100%;background:transparent;border:0;border-bottom:1px solid #555;color:var(--paper);font:16px var(--sans);padding:10px 0}
+input:focus,textarea:focus{outline:0;border-color:var(--paper)}
+textarea{min-height:110px;resize:vertical}
+form .btn{justify-self:start;background:var(--paper);color:var(--ink);border-color:var(--paper);cursor:pointer;margin-top:10px}
+form .btn:hover{background:transparent;color:var(--paper)}
+footer{background:var(--ink);color:#9a9a9a;border-top:1px solid var(--dline);padding:28px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{text-decoration:none}
 
-.proj-card {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 2rem;
-  position: relative; overflow: hidden;
-  transition: border-color 0.3s, transform 0.3s var(--ease);
-  cursor: default;
-}
-.proj-card::before {
-  content: '';
-  position: absolute; top: 0; left: 0; right: 0; height: 1px;
-  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
-  opacity: 0; transition: opacity 0.3s;
-}
-.proj-card:hover { border-color: rgba(0,217,255,0.3); transform: translateY(-3px); }
-.proj-card:hover::before { opacity: 1; }
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.hero .load{opacity:0;transform:translateY(30px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .load:nth-child(2){animation-delay:.12s}.hero .load:nth-child(3){animation-delay:.24s}.hero .load:nth-child(4){animation-delay:.36s}
+@keyframes up{to{opacity:1;transform:none}}
 
-.proj-visual {
-  width: 100%; border-radius: 4px;
-  margin-bottom: 1.5rem; overflow: hidden;
+@media (max-width:900px){
+  .links{display:none;position:absolute;top:72px;right:20px;flex-direction:column;background:#000;padding:20px 26px;gap:16px}
+  .links.open{display:flex}
+  .menu-btn{display:block}
+  .hero-grid,.about,.contact-grid,.edu{grid-template-columns:1fr}
+  .portrait{order:-1;width:min(330px,78vw)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .news,.tickets,.repos{grid-template-columns:1fr}
+  .news article,.news article+article{padding:26px 0;border-right:0;border-bottom:1px solid var(--line)}
+  .proj{grid-template-columns:1fr;gap:12px}
+  .job{grid-template-columns:1fr;gap:10px}
+  section{padding:84px 0}
+  h1 em{padding-left:0}
 }
-.proj-vis-inner {
-  width: 100%; aspect-ratio: 16/8;
-  display: flex; align-items: center; justify-content: center;
-  position: relative; overflow: hidden;
-}
-/* EmpowerBros */
-.vis-empowerbros {
-  background: linear-gradient(135deg, #0D2137 0%, #0A3D62 50%, #051A2E 100%);
-}
-.vis-empowerbros .vis-icon { font-size: 3.5rem; }
-/* CARP-E */
-.vis-carpe {
-  background: linear-gradient(135deg, #0D2B0D 0%, #1A4A1A 50%, #0A1A0A 100%);
-}
-.vis-carpe .vis-icon { font-size: 3.5rem; }
-/* DHS */
-.vis-dhs {
-  background: linear-gradient(135deg, #1A1020 0%, #2D1A3D 50%, #120C18 100%);
-}
-.vis-dhs .vis-icon { font-size: 3.5rem; }
-/* SMARTEX */
-.vis-smartex {
-  background: linear-gradient(135deg, #1A1000 0%, #3D2C00 50%, #1A1000 100%);
-}
-.vis-smartex .vis-icon { font-size: 3.5rem; }
-
-.vis-grid-lines {
-  position: absolute; inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-.vis-glow {
-  position: absolute; inset: 0;
-  background: radial-gradient(circle at 50% 50%, rgba(0,217,255,0.15) 0%, transparent 70%);
-}
-.vis-glow-green {
-  background: radial-gradient(circle at 50% 50%, rgba(16,185,129,0.2) 0%, transparent 70%);
-}
-.vis-glow-purple {
-  background: radial-gradient(circle at 50% 50%, rgba(139,92,246,0.2) 0%, transparent 70%);
-}
-.vis-glow-amber {
-  background: radial-gradient(circle at 50% 50%, rgba(245,158,11,0.2) 0%, transparent 70%);
-}
-.vis-icon { position: relative; z-index: 1; }
-
-.proj-number {
-  font-family: var(--mono); font-size: 0.7rem;
-  color: var(--muted); letter-spacing: 0.1em;
-  margin-bottom: 0.5rem;
-}
-.proj-title {
-  font-family: var(--display); font-weight: 700;
-  font-size: 1.25rem; letter-spacing: -0.02em;
-  margin-bottom: 0.5rem;
-}
-.proj-desc {
-  font-size: 0.88rem; color: var(--muted); line-height: 1.65;
-  margin-bottom: 1.2rem;
-}
-.proj-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
-.proj-tag {
-  font-family: var(--mono); font-size: 0.65rem;
-  padding: 0.25rem 0.65rem;
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 2px; color: var(--muted);
-  text-transform: uppercase; letter-spacing: 0.06em;
-}
-.proj-links { display: flex; gap: 0.8rem; align-items: center; }
-.proj-link {
-  font-family: var(--mono); font-size: 0.72rem;
-  color: var(--cyan); letter-spacing: 0.06em;
-  text-transform: uppercase;
-  display: flex; align-items: center; gap: 0.4rem;
-  transition: gap 0.2s;
-}
-.proj-link:hover { gap: 0.7rem; }
-.proj-link-ghost {
-  font-family: var(--mono); font-size: 0.72rem;
-  color: var(--muted); letter-spacing: 0.06em;
-  text-transform: uppercase;
-  display: flex; align-items: center; gap: 0.4rem;
-  transition: color 0.2s, gap 0.2s;
-}
-.proj-link-ghost:hover { color: var(--text); gap: 0.7rem; }
-.proj-award {
-  display: inline-flex; align-items: center; gap: 0.4rem;
-  font-family: var(--mono); font-size: 0.65rem;
-  color: var(--amber); letter-spacing: 0.06em;
-  background: var(--amber-dim);
-  border: 1px solid rgba(245,158,11,0.2);
-  border-radius: 2px; padding: 0.25rem 0.65rem;
-  margin-bottom: 0.8rem;
-}
-
-/* ═══════════════ EXPERIENCE ═══════════════ */
-#experience { background: var(--bg2); }
-.exp-layout {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 5rem;
-}
-.exp-tabs {
-  display: flex; flex-direction: column; gap: 0;
-  border-left: 1px solid var(--border);
-}
-.exp-tab {
-  padding: 1rem 1.5rem;
-  font-family: var(--mono); font-size: 0.78rem;
-  color: var(--muted); letter-spacing: 0.04em;
-  cursor: pointer; transition: color 0.2s;
-  border-left: 2px solid transparent;
-  margin-left: -1px;
-  line-height: 1.5;
-}
-.exp-tab.active { color: var(--cyan); border-left-color: var(--cyan); }
-.exp-tab:hover:not(.active) { color: var(--text); }
-.exp-tab .tab-co { display: block; font-weight: 500; }
-.exp-tab .tab-date { font-size: 0.65rem; color: var(--muted); opacity: 0.7; }
-
-.exp-panels { position: relative; }
-.exp-panel { display: none; }
-.exp-panel.active { display: block; animation: fadeIn 0.35s var(--ease); }
-@keyframes fadeIn { from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:translateY(0);} }
-
-.exp-role {
-  font-family: var(--display); font-weight: 700;
-  font-size: 1.4rem; letter-spacing: -0.02em; margin-bottom: 0.3rem;
-}
-.exp-company { color: var(--cyan); font-size: 1rem; margin-bottom: 0.2rem; }
-.exp-date {
-  font-family: var(--mono); font-size: 0.72rem;
-  color: var(--muted); margin-bottom: 1.6rem;
-  display: flex; align-items: center; gap: 0.5rem;
-}
-.exp-dot {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 6px var(--green);
-  animation: pulse-dot 2s ease-in-out infinite;
-}
-@keyframes pulse-dot { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
-.exp-dot.past { background: var(--muted); box-shadow: none; animation: none; }
-
-.exp-bullets { display: flex; flex-direction: column; gap: 0.9rem; }
-.exp-bullet {
-  display: flex; gap: 1rem; align-items: flex-start;
-  font-size: 0.92rem; color: var(--muted); line-height: 1.7;
-}
-.exp-bullet::before {
-  content: '▹';
-  color: var(--cyan); flex-shrink: 0; margin-top: 0.1rem;
-}
-
-/* ═══════════════ EDUCATION ═══════════════ */
-#education { background: var(--bg); }
-.edu-cards {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
-}
-.edu-card {
-  background: var(--bg2); border: 1px solid var(--border);
-  border-radius: 6px; padding: 2rem;
-  transition: border-color 0.3s;
-}
-.edu-card:hover { border-color: rgba(0,217,255,0.25); }
-.edu-badge {
-  font-family: var(--mono); font-size: 0.65rem;
-  letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--cyan); margin-bottom: 1rem;
-  display: flex; align-items: center; gap: 0.5rem;
-}
-.edu-badge::before {
-  content: ''; display: block;
-  width: 16px; height: 1px; background: var(--cyan);
-}
-.edu-degree {
-  font-family: var(--display); font-weight: 700;
-  font-size: 1.15rem; margin-bottom: 0.3rem; line-height: 1.3;
-}
-.edu-uni { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.8rem; }
-.edu-gpa {
-  font-family: var(--mono); font-size: 0.8rem;
-  color: var(--amber); margin-bottom: 1rem;
-}
-.edu-courses {
-  display: flex; flex-wrap: wrap; gap: 0.4rem;
-}
-.course-tag {
-  font-family: var(--mono); font-size: 0.62rem;
-  padding: 0.2rem 0.6rem;
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 2px; color: var(--muted);
-}
-
-/* ═══════════════ AWARDS ═══════════════ */
-#awards { background: var(--bg2); }
-.awards-list {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1rem;
-}
-.award-item {
-  background: var(--bg3); border: 1px solid var(--border);
-  border-radius: 4px; padding: 1.2rem 1.5rem;
-  display: flex; gap: 1rem; align-items: flex-start;
-  transition: border-color 0.2s, transform 0.2s;
-}
-.award-item:hover { border-color: rgba(245,158,11,0.3); transform: translateY(-2px); }
-.award-year {
-  font-family: var(--mono); font-size: 0.65rem;
-  color: var(--amber); flex-shrink: 0; padding-top: 0.1rem;
-}
-.award-text { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
-.award-text strong { color: var(--text); display: block; }
-
-/* ═══════════════ STATS ═══════════════ */
-#stats { background: var(--bg); }
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.2rem; margin-bottom: 3rem;
-}
-.stats-img-row {
-  display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center;
-}
-.stats-img-row img { border-radius: 6px; max-width: 100%; }
-
-/* ═══════════════ CONTACT ═══════════════ */
-#contact { background: var(--bg2); }
-.contact-wrap {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start;
-}
-.contact-headline {
-  font-family: var(--display); font-weight: 800;
-  font-size: clamp(2rem, 4vw, 3rem);
-  letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 1.2rem;
-}
-.contact-headline em { color: var(--cyan); font-style: normal; }
-.contact-desc { color: var(--muted); font-size: 0.95rem; line-height: 1.8; margin-bottom: 2rem; }
-.contact-links { display: flex; flex-direction: column; gap: 1rem; }
-.contact-link {
-  display: flex; align-items: center; gap: 1rem;
-  padding: 1rem 1.2rem;
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 4px; transition: border-color 0.2s, transform 0.2s;
-}
-.contact-link:hover { border-color: rgba(0,217,255,0.3); transform: translateX(4px); }
-.contact-link-icon { font-size: 1.1rem; flex-shrink: 0; }
-.contact-link-text { font-size: 0.88rem; color: var(--muted); line-height: 1.3; }
-.contact-link-text strong { display: block; color: var(--text); font-size: 0.95rem; }
-.contact-link-arrow { margin-left: auto; color: var(--muted); font-size: 0.8rem; transition: color 0.2s; }
-.contact-link:hover .contact-link-arrow { color: var(--cyan); }
-
-.contact-form { display: flex; flex-direction: column; gap: 1rem; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.form-field { display: flex; flex-direction: column; gap: 0.4rem; }
-.form-field label {
-  font-family: var(--mono); font-size: 0.68rem;
-  color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase;
-}
-.form-field input, .form-field textarea {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 3px; padding: 0.75rem 1rem;
-  color: var(--text); font-family: var(--body); font-size: 0.9rem;
-  outline: none; transition: border-color 0.2s;
-  resize: vertical;
-}
-.form-field input:focus, .form-field textarea:focus {
-  border-color: var(--cyan);
-}
-.form-field textarea { min-height: 110px; }
-
-/* ═══════════════ FOOTER ═══════════════ */
-footer {
-  background: var(--bg);
-  border-top: 1px solid var(--border);
-  padding: 2rem 3rem;
-  display: flex; align-items: center; justify-content: space-between;
-  flex-wrap: wrap; gap: 1rem;
-}
-.footer-copy {
-  font-family: var(--mono); font-size: 0.72rem; color: var(--muted);
-}
-.footer-copy span { color: var(--cyan); }
-.footer-socials { display: flex; gap: 1.2rem; }
-.social-btn {
-  font-family: var(--mono); font-size: 0.7rem;
-  color: var(--muted); letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition: color 0.2s;
-}
-.social-btn:hover { color: var(--cyan); }
-
-/* ═══════════════ SCROLL REVEAL ═══════════════ */
-.reveal {
-  opacity: 0; transform: translateY(30px);
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-}
-.reveal.visible { opacity: 1; transform: translateY(0); }
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
-
-/* ═══════════════ FADE UP ═══════════════ */
-@keyframes fadeUp { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
-
-/* ═══════════════ MOBILE ═══════════════ */
-@media (max-width: 900px) {
-  nav { padding: 1rem 1.5rem; }
-  .nav-links { display: none; }
-  #hero { padding: 7rem 1.5rem 4rem; }
-  section { padding: 4rem 1.5rem; }
-  .about-grid, .exp-layout, .contact-wrap, .edu-cards { grid-template-columns: 1fr; gap: 2.5rem; }
-  .projects-bento { grid-template-columns: 1fr; }
-  .proj-card:nth-child(n) { grid-column: span 1; }
-  .form-row { grid-template-columns: 1fr; }
-  footer { flex-direction: column; text-align: center; }
-  .stats-img-row img { width: 100%; }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal,.hero .load{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- cursor -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-
-<!-- ═══════════════ NAV ═══════════════ -->
-<nav>
-  <div class="nav-logo">C<span>.</span>Chisi</div>
-  <div class="nav-links">
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#experience">Experience</a>
-    <a href="#education">Education</a>
-    <a href="#contact">Contact</a>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="mono" href="#top" aria-label="Home">Chisi.</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <ul class="links" id="navlinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#latest">Latest</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
   </div>
-  <a class="nav-cta" href="assets/resume.pdf" download>Download CV</a>
 </nav>
 
-<!-- ═══════════════ HERO ═══════════════ -->
-<section id="hero">
-  <div class="hero-grid-bg"></div>
-  <div class="hero-glow"></div>
-  <div class="hero-glow2"></div>
-
-  <div class="hero-tag">Available for opportunities</div>
-
-  <h1 class="hero-name">
-    Christopher<br /><span class="accent">Kwawa Chisi</span>
-  </h1>
-
-  <div class="hero-subtitle">
-    <span class="typed-wrap"><span id="typed-text"></span><span class="cursor-blink"></span></span>
-  </div>
-
-  <p class="hero-bio">
-    <strong>MSc Applied Data Science</strong> candidate at LUANAR &amp;
-    <strong>Research Associate Intern</strong> at Institute of Rural Development producing high quality consultancy proposals that are specific, well-written and appealing to stakeholders across
-    agriculture, finance, and social development in Africa.
-  </p>
-
-  <div class="hero-actions">
-    <a class="btn-primary" href="#projects">View Projects</a>
-    <a class="btn-ghost" href="#contact">Get in Touch</a>
-  </div>
-
-  <div class="hero-scroll">
-    <span>scroll</span>
-    <div class="scroll-line"></div>
-  </div>
-</section>
-
-<!-- ═══════════════ ABOUT ═══════════════ -->
-<section id="about">
-  <div class="section-label">01 / About</div>
-  <h2 class="section-title">Who I <em>Am</em></h2>
-
-  <div class="about-grid">
-    <div class="about-photo-wrap reveal">
-      <div class="about-photo-frame">
-        <!-- Replace src with your actual photo path -->
-        <img src="assets/profile.jpg" alt="Christopher Chisi" class="about-photo"
-          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
-        <div class="about-photo-placeholder" style="display:none;">
-          <div class="initials">CKC</div>
-          <span>Add assets/profile.jpg</span>
-        </div>
-      </div>
-      <div class="about-stat-pills">
-        <div class="stat-pill">AGE <strong>24</strong></div>
-        <div class="stat-pill"><strong>4+</strong> years experience</div>
-        <div class="stat-pill">Based in <strong>Malawi 🇲🇼</strong></div>
-        <div class="stat-pill">USAID <strong>Top 50</strong> Finalist</div>
-      </div>
-    </div>
-
-    <div class="about-content">
-      <p class="reveal">
-        I am a <strong>Data Scientist</strong> completing an MSc in Applied Data Science at LUANAR, building on a BSc in Development Economics. My work sits at the intersection of rigorous statistical methodology and practical engineering. I build things that actually run in production, from offline-first CNN models for Malawian farmers to SQL-backed ETL pipelines for multi-source business data and advocacy campaigns.
-      </p>
-      <p class="reveal reveal-delay-1">
-        At <strong>The Pangolins</strong>, working as a Junior Data Scientist, I develop machine learning models for risk assessment and predictive analytics, design GDPR-compliant data pipelines, and produce Power BI and Tableau dashboards that translate complex outputs into management decisions. I bring the same rigour to research — improving dataset accuracy by 90% on the SMARTEX climate project, and co-designing the KPI framework for a USAID-recognised youth well-being programme.
-      </p>
-      <p class="reveal reveal-delay-2">
-        I am passionate about applying <strong>data science for social impact</strong> across agriculture, health, and economic development — and I write clean, documented code that other analysts can actually read.
-      </p>
-
-      <div class="skills-grid reveal reveal-delay-3">
-        <div class="skill-tag">Python</div>
-        <div class="skill-tag">SQL</div>
-        <div class="skill-tag">R</div>
-        <div class="skill-tag">STATA</div>
-        <div class="skill-tag">TensorFlow</div>
-        <div class="skill-tag">Keras</div>
-        <div class="skill-tag">scikit-learn</div>
-        <div class="skill-tag">pandas</div>
-        <div class="skill-tag">NumPy</div>
-        <div class="skill-tag">OpenCV</div>
-        <div class="skill-tag">Power BI</div>
-        <div class="skill-tag">Tableau</div>
-        <div class="skill-tag">Excel</div>
-        <div class="skill-tag">SPSS</div>
-        <div class="skill-tag">Git / GitHub</div>
-        <div class="skill-tag">ETL Pipelines</div>
-        <div class="skill-tag">PostgreSQL</div>
-        <div class="skill-tag">GDPR / DG</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════ PROJECTS ═══════════════ -->
-<section id="projects">
-  <div class="section-label">02 / Projects</div>
-  <h2 class="section-title">Selected <em>Work</em></h2>
-
-  <div class="projects-bento">
-
-    <!-- EmpowerBros — Featured -->
-    <div class="proj-card reveal">
-      <div class="proj-visual">
-        <div class="proj-vis-inner vis-empowerbros">
-          <div class="vis-grid-lines"></div>
-          <div class="vis-glow"></div>
-          <div class="vis-icon">🌟</div>
-        </div>
-      </div>
-      <div class="proj-award">🏆 USAID Youth Well-Being Prize — Top 50 / 4,300 Global Applications</div>
-      <div class="proj-number">Project 01</div>
-      <div class="proj-title">EmpowerBros Youth Project</div>
-      <div class="proj-desc">
-        Data-driven youth well-being platform recognised by USAID and the Learning Planet Institute. Designed a KPI monitoring framework, baseline assessments, and stakeholder visualisations for an international youth programme.
-      </div>
-      <div class="proj-tags">
-        <span class="proj-tag">Python</span>
-        <span class="proj-tag">Power BI</span>
-        <span class="proj-tag">Excel</span>
-        <span class="proj-tag">M&amp;E</span>
-        <span class="proj-tag">Vercel</span>
-      </div>
-      <div class="proj-links">
-        <a class="proj-link" href="https://empowerbros-kappa.vercel.app" target="_blank">Live Site →</a>
-        <a class="proj-link-ghost" href="https://projects.learning-planet.org/projects/empowerbros-rebuilding-peer-led-mental-health/summary" target="_blank">Youth Design Challenge ↗</a>
-      </div>
-    </div>
-
-    <!-- CARP-E -->
-    <div class="proj-card reveal reveal-delay-1">
-      <div class="proj-visual">
-        <div class="proj-vis-inner vis-carpe">
-          <div class="vis-grid-lines"></div>
-          <div class="vis-glow vis-glow-green"></div>
-          <div class="vis-icon">🌱</div>
-        </div>
-      </div>
-      <div class="proj-number">Project 02</div>
-      <div class="proj-title">CARP-E AI — Groundnut Disease Detection</div>
-      <div class="proj-desc">
-        Awarded research grant for an AI-powered deep learning classifier (VGG16, ResNet) trained on 5,000+ images to detect groundnut disease, with offline-first deployment for low-connectivity rural environments.
-      </div>
-      <div class="proj-tags">
-        <span class="proj-tag">Python</span>
-        <span class="proj-tag">TensorFlow</span>
-        <span class="proj-tag">Keras</span>
-        <span class="proj-tag">OpenCV</span>
-        <span class="proj-tag">CNNs</span>
-      </div>
-      <div class="proj-links">
-        <a class="proj-link-ghost" href="https://github.com/kwawachi/carpe-ai" target="_blank">Coming Soon ↗</a>
-      </div>
-    </div>
-
-    <!-- Malawi DHS -->
-    <div class="proj-card reveal reveal-delay-2">
-      <div class="proj-visual">
-        <div class="proj-vis-inner vis-dhs">
-          <div class="vis-grid-lines"></div>
-          <div class="vis-glow vis-glow-purple"></div>
-          <div class="vis-icon">📊</div>
-        </div>
-      </div>
-      <div class="proj-number">Project 03</div>
-      <div class="proj-title">Malawi DHS — Women's Health Insurance Analysis</div>
-      <div class="proj-desc">
-        BSc thesis applying econometric demand analysis to the 2019 Malawi DHS survey — identifying how media exposure and demographic factors influence women's private health insurance uptake.
-      </div>
-      <div class="proj-tags">
-        <span class="proj-tag">R</span>
-        <span class="proj-tag">STATA</span>
-        <span class="proj-tag">Econometrics</span>
-        <span class="proj-tag">Logistic Regression</span>
-      </div>
-      <div class="proj-links">
-        <a class="proj-link-ghost" href="https://github.com/kwawachi/malawi-dhs-analysis" target="_blank">Coming Soon ↗</a>
-      </div>
-    </div>
-
-</section>
-
-<!-- ═══════════════ EXPERIENCE ═══════════════ -->
-<section id="experience">
-  <div class="section-label">03 / Experience</div>
-  <h2 class="section-title">Where I've <em>Worked</em></h2>
-
-  <div class="exp-layout">
-    <div class="exp-tabs" id="expTabs">
-      <div class="exp-tab active" data-panel="pangolins">
-        <span class="tab-co">The Pangolins</span>
-        <span class="tab-date">Aug 2025 – Present</span>
-      </div>
-      <div class="exp-tab" data-panel="ird">
-        <span class="tab-co">Institute for Rural Dev.</span>
-        <span class="tab-date">Apr 2026 – Present</span>
-      </div>
-      <div class="exp-tab" data-panel="makoka">
-        <span class="tab-co">Makoka & Associates</span>
-        <span class="tab-date">Aug – Nov 2025</span>
-      </div>
-      <div class="exp-tab" data-panel="smartex">
-        <span class="tab-co">LUANAR / SMARTEX</span>
-        <span class="tab-date">Jul – Dec 2024</span>
-      </div>
-      <div class="exp-tab" data-panel="theirworld">
-        <span class="tab-co">Theirworld</span>
-        <span class="tab-date">Feb 2024 – Present</span>
-      </div>
-    </div>
-
-    <div class="exp-panels">
-
-      <div class="exp-panel active" id="panel-pangolins">
-        <div class="exp-role">Junior Data Scientist</div>
-        <div class="exp-company">The Pangolins</div>
-        <div class="exp-date">
-          <div class="exp-dot"></div>
-          Aug 2025 – Present · Hybrid (Blantyre / Lilongwe)
-        </div>
-        <ul class="exp-bullets">
-          <li class="exp-bullet">Develop and deploy machine learning models for predictive analytics and risk assessment — directly comparable to credit scoring and fraud detection workflows in financial services.</li>
-          <li class="exp-bullet">Design and maintain SQL databases and ETL pipelines ensuring GDPR-compliant data quality across multiple sources.</li>
-          <li class="exp-bullet">Build interactive Power BI and Tableau dashboards translating complex analytical outputs into actionable management insights.</li>
-          <li class="exp-bullet">Author technical documentation, SOPs, and quarterly analytical reports for cross-functional teams and senior stakeholders.</li>
-        </ul>
-      </div>
-
-      <div class="exp-panel" id="panel-ird">
-        <div class="exp-role">Research Associate Intern</div>
-        <div class="exp-company">Institute for Rural Development</div>
-        <div class="exp-date">
-          <div class="exp-dot"></div>
-          April 2026 – Present · Lilongwe, Malawi
-        </div>
-        <ul class="exp-bullets">
-          <li class="exp-bullet">Synthesise large comprehensive consultancy calls into structured and understandable papers for management and donor stakeholders.</li>
-          <li class="exp-bullet">Design and manage data collection instruments and coordinate field operations with rigorous quality standards and audit-ready records.</li>
-          <li class="exp-bullet">Train field teams on data capture applications, QA protocols, and data management procedures.</li>
-        </ul>
-      </div>
-
-      <div class="exp-panel" id="panel-makoka">
-        <div class="exp-role">Data Collection Officer</div>
-        <div class="exp-company">Makoka & Associates — Malawi Social Registry</div>
-        <div class="exp-date">
-          <div class="exp-dot past"></div>
-          Aug 2025 – Nov 2025 · Lilongwe, Malawi
-        </div>
-        <ul class="exp-bullets">
-          <li class="exp-bullet">Achieved the highest household coverage on the project — earning a formal performance award for large-scale socioeconomic data collection.</li>
-          <li class="exp-bullet">Utilised GPS-enhanced software for precise spatial data tracking and geographic consistency checks across rural districts.</li>
-          <li class="exp-bullet">Managed systematic data cleaning and quality verification prior to submission, maintaining dataset integrity across the full project lifecycle.</li>
-        </ul>
-      </div>
-
-      <div class="exp-panel" id="panel-smartex">
-        <div class="exp-role">Research Assistant — SMARTEX Project</div>
-        <div class="exp-company">LUANAR Directorate of Research and Outreach</div>
-        <div class="exp-date">
-          <div class="exp-dot past"></div>
-          Jul 2024 – Dec 2024 · Chikwawa, Malawi
-        </div>
-        <ul class="exp-bullets">
-          <li class="exp-bullet">Improved dataset accuracy using SurveyCTO by 90% before going through systematic data cleaning prior to submission</li>
-          
-        </ul>
-      </div>
-
-      <div class="exp-panel" id="panel-theirworld">
-        <div class="exp-role">Global Youth Ambassador</div>
-        <div class="exp-company">Theirworld</div>
-        <div class="exp-date">
-          <div class="exp-dot"></div>
-          Feb 2024 – Present · Remote
-        </div>
-        <ul class="exp-bullets">
-          <li class="exp-bullet">Serve as MEL Lead for the climate task team — designing monitoring frameworks and tracking education and climate impact indicators.</li>
-          <li class="exp-bullet">Participate in international policy discussions on ICT4D and digital inclusion, and engage in community outreach promoting educational technology adoption.</li>
-        </ul>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════ EDUCATION ═══════════════ -->
-<section id="education">
-  <div class="section-label">04 / Education</div>
-  <h2 class="section-title">Academic <em>Background</em></h2>
-
-  <div class="edu-cards">
-    <div class="edu-card reveal">
-      <div class="edu-badge">Master's Degree — In Progress</div>
-      <div class="edu-degree">MSc Applied Data Science</div>
-      <div class="edu-uni">Lilongwe University of Agriculture and Natural Resources (LUANAR) · Lilongwe, Malawi</div>
-      <div class="edu-gpa"> Sep 2024 – Pending</div>
-      <div class="edu-courses">
-        <span class="course-tag">Machine Learning</span>
-        <span class="course-tag">Big Data Analytics</span>
-        <span class="course-tag">Advanced DBMS</span>
-        <span class="course-tag">Deep Learning</span>
-        <span class="course-tag">Research Methods</span>
-        <span class="course-tag">Econometric Modelling</span>
-      </div>
-    </div>
-    <div class="edu-card reveal reveal-delay-1">
-      <div class="edu-badge">Bachelor's Degree</div>
-      <div class="edu-degree">BSc Development Economics</div>
-      <div class="edu-uni">Lilongwe University of Agriculture and Natural Resources (LUANAR) · Lilongwe, Malawi</div>
-      <div class="edu-gpa"> Nov 2019 – May 2024</div>
-      <div class="edu-courses">
-        <span class="course-tag">Econometrics</span>
-        <span class="course-tag">Financial Accounting</span>
-        <span class="course-tag">Statistics</span>
-        <span class="course-tag">Health Economics</span>
-        <span class="course-tag">Research Methods</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════ AWARDS ═══════════════ -->
-<section id="awards">
-  <div class="section-label">05 / Recognition</div>
-  <h2 class="section-title">Awards &amp; <em>Certifications</em></h2>
-  <div class="awards-list">
-    <div class="award-item reveal">
-      <div class="award-year">2024</div>
-      <div class="award-text">
-        <strong>🏆 USAID Youth Well-Being Prize — Top 50 Finalist</strong>
-        From 4,300 global applications · EmpowerBros Mental-Health Project
-      </div>
-    </div>
-    <div class="award-item reveal reveal-delay-1">
-      <div class="award-year">2024</div>
-      <div class="award-text">
-        <strong>🏅 Learning Planet Youth Design Challenge — Top 60</strong>
-        From 3,200 global registrations · EmpowerBros Mental-Health Project &amp; Education
-      </div>
-    </div>
-    <div class="award-item reveal reveal-delay-2">
-      <div class="award-year">2025</div>
-      <div class="award-text">
-        <strong>🔬 LUANAR ACE II AF-APA Research Grant</strong>
-        Competitive grant awarded for CARP-E AI Agricultural Project
-      </div>
-    </div>
-    <div class="award-item reveal">
-      <div class="award-year">2025</div>
-      <div class="award-text">
-        <strong>📊 Research Data Management — Elwazi OpenData Platform</strong>
-        Data governance, ethical AI, GDPR compliance
-      </div>
-    </div>
-    <div class="award-item reveal reveal-delay-1">
-      <div class="award-year">2025</div>
-      <div class="award-text">
-        <strong>🤖 Data Collection &amp; Machine Learning Workshop</strong>
-        ML fundamentals, field data systems, model deployment · LUANAR
-      </div>
-    </div>
-    <div class="award-item reveal reveal-delay-2">
-      <div class="award-year">2025</div>
-      <div class="award-text">
-        <strong>⚡ Data Science Hackathon Participant</strong>
-        Rapid prototyping, AI applications, collaborative problem-solving · LUANAR
-      </div>
-    </div>
-    <div class="award-item reveal">
-      <div class="award-year">2024</div>
-      <div class="award-text">
-        <strong>🌱 Bayer Safe Use Ambassador Program</strong>
-        Certified Ambassador · Bayer AG
-      </div>
-    </div>
-    <div class="award-item reveal reveal-delay-1">
-      <div class="award-year">2025</div>
-      <div class="award-text">
-        <strong>🎓 Academic Mentor — LUANAR</strong>
-        Selected Oct 2025 to support undergraduates in data science and quantitative research
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════ GITHUB STATS ═══════════════ -->
-<section id="stats">
-  <div class="section-label">06 / GitHub</div>
-  <h2 class="section-title">Open Source <em>Activity</em></h2>
-  <div class="stats-img-row reveal">
-    <img
-      src="https://github-readme-stats.vercel.app/api?username=kwawachi&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1321&title_color=00D9FF&icon_color=00D9FF&text_color=E8EDF5&count_private=true"
-      alt="GitHub Stats"
-      height="170"
-    />
-    <img
-      src="https://github-readme-streak-stats.herokuapp.com/?user=kwawachi&theme=tokyonight&hide_border=true&background=0D1321&ring=00D9FF&fire=F59E0B&currStreakLabel=00D9FF"
-      alt="GitHub Streak"
-      height="170"
-    />
-    <img
-      src="https://github-readme-stats.vercel.app/api/top-langs/?username=kwawachi&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1321&title_color=00D9FF&text_color=E8EDF5&hide=html,css&langs_count=6"
-      alt="Top Languages"
-      height="170"
-    />
-  </div>
-</section>
-
-<!-- ═══════════════ CONTACT ═══════════════ -->
-<section id="contact">
-  <div class="section-label">07 / Contact</div>
-  <div class="contact-wrap">
+<main id="main">
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
     <div>
-      <h2 class="contact-headline">Let's Build<br/><em>Something</em><br/>Together</h2>
-      <p class="contact-desc">
-        Open to data analyst roles, research collaborations, and freelance data science work. Based in Lilongwe, Malawi — available remotely worldwide.
-      </p>
-      <div class="contact-links">
-        <a class="contact-link" href="mailto:christopherchisi07@gmail.com">
-          <span class="contact-link-icon">✉️</span>
-          <span class="contact-link-text">
-            <strong>christopherchisi07@gmail.com</strong>
-            Send me an email
-          </span>
-          <span class="contact-link-arrow">→</span>
-        </a>
-        <a class="contact-link" href="https://linkedin.com/in/christopherchisi" target="_blank">
-          <span class="contact-link-icon">💼</span>
-          <span class="contact-link-text">
-            <strong>linkedin.com/in/christopherchisi</strong>
-            Connect on LinkedIn
-          </span>
-          <span class="contact-link-arrow">→</span>
-        </a>
-        <a class="contact-link" href="https://github.com/kwawachi" target="_blank">
-          <span class="contact-link-icon">🐙</span>
-          <span class="contact-link-text">
-            <strong>github.com/kwawachi</strong>
-            View my repositories
-          </span>
-          <span class="contact-link-arrow">→</span>
-        </a>
-        <a class="contact-link" href="https://empowerbros-kappa.vercel.app" target="_blank">
-          <span class="contact-link-icon">🌐</span>
-          <span class="contact-link-text">
-            <strong>empowerbros-kappa.vercel.app</strong>
-            EmpowerBros live project
-          </span>
-          <span class="contact-link-arrow">→</span>
-        </a>
-        <a class="contact-link" href="tel:+265990374881">
-          <span class="contact-link-icon">📱</span>
-          <span class="contact-link-text">
-            <strong>+265 99 037 48 81</strong>
-            WhatsApp / call
-          </span>
-          <span class="contact-link-arrow">→</span>
-        </a>
-        <a class="contact-link" href="assets/resume.pdf" download>
-          <span class="contact-link-icon">📄</span>
-          <span class="contact-link-text">
-            <strong>Download CV</strong>
-            Full curriculum vitae (PDF)
-          </span>
-          <span class="contact-link-arrow">↓</span>
-        </a>
+      <div class="status load"><i></i>Open to data, research and development roles</div>
+      <h1 class="load"><span>Christopher</span><em>Kwawa Chisi</em></h1>
+      <p class="lede load">Data scientist and development economist from Malawi. I turn messy field data into <b>evidence people can act on</b>, and I build youth-led projects in agriculture, health and employment.</p>
+      <div class="cta load">
+        <a class="btn fill" href="#work">See my work</a>
+        <a class="btn" href="assets/resume.pdf" download>Download CV</a>
       </div>
     </div>
+    <div class="portrait" aria-label="Portrait of Christopher Kwawa Chisi">
+      <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
+        <defs><path id="circ" d="M200,200 m-182,0 a182,182 0 1,1 364,0 a182,182 0 1,1 -364,0"/></defs>
+        <text><textPath href="#circ">Data scientist · Development economist · Youth leader · Lilongwe, Malawi ·</textPath></text>
+      </svg>
+      <div class="photo"><img src="assets/profile.jpg" alt="Christopher Kwawa Chisi in a grey suit and dark tie" width="800" height="800"></div>
+      <div class="sticker"><span><b>3rd</b>AEYA Hackathon 2026</span></div>
+    </div>
+  </div>
+</header>
 
-    <div>
-      <div class="contact-form">
-        <div class="form-row">
-          <div class="form-field">
-            <label>Name</label>
-            <input type="text" placeholder="Your name" />
-          </div>
-          <div class="form-field">
-            <label>Email</label>
-            <input type="email" placeholder="your@email.com" />
-          </div>
-        </div>
-        <div class="form-field">
-          <label>Subject</label>
-          <input type="text" placeholder="What's this about?" />
-        </div>
-        <div class="form-field">
-          <label>Message</label>
-          <textarea placeholder="Tell me about your project or opportunity..."></textarea>
-        </div>
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Machine learning</span><span>Econometrics</span><span>Field data systems</span><span>Monitoring and evaluation</span><span>Urban agriculture</span><span>Youth leadership</span>
+    <span>Machine learning</span><span>Econometrics</span><span>Field data systems</span><span>Monitoring and evaluation</span><span>Urban agriculture</span><span>Youth leadership</span>
+  </div>
+</div>
+
+<section class="dark" id="about">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="n">01</span><h2>Who <em>I am</em></h2></div>
+    <div class="about">
+      <p class="big reveal">I believe good data should <em>change something</em> for the people it describes.</p>
+      <div class="body reveal">
+        <p>I am completing an <b>MSc in Applied Data Science at LUANAR</b>, building on a <b>BSc in Development Economics</b>. My work sits between rigorous statistics and practical engineering: offline-first CNN models for Malawian farmers, SQL-backed ETL pipelines, and dashboards that managers actually use.</p>
+        <p>As a <b>Junior Data Scientist at The Pangolins</b>, I build predictive and risk models, design GDPR-compliant pipelines and produce Power BI and Tableau dashboards. As a <b>Research Associate Intern at the Institute for Rural Development</b>, I turn large consultancy calls into clear, fundable proposals.</p>
+        <p>Outside work, I build youth-led projects. I founded EmpowerBros, I am a <b>Learning Planet Youth Design Challenge Ambassador</b> and a <b>Theirworld Global Youth Ambassador</b>, and my team took <b>3rd place at the AEYA New Leaders Lab Hackathon</b> with Grow to Earn Malawi.</p>
+      </div>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b>4+</b><span>years of data and research experience</span></div>
+      <div class="stat"><b>Top 50</b><span>USAID Youth Well-Being Prize, from 4,300 applications</span></div>
+      <div class="stat"><b>3rd</b><span>AEYA New Leaders Lab Hackathon 2026</span></div>
+      <div class="stat"><b>120</b><span>hours of AEYA leadership training</span></div>
+    </div>
+    <ul class="chips reveal" aria-label="Skills">
+      <li>Python</li><li>R</li><li>SQL</li><li>STATA</li><li>SPSS</li><li>TensorFlow and Keras</li><li>scikit-learn</li><li>pandas and NumPy</li><li>OpenCV</li><li>Power BI</li><li>Tableau</li><li>Excel</li><li>PostgreSQL</li><li>ETL pipelines</li><li>KoboToolbox</li><li>SurveyCTO</li><li>USSD systems</li><li>Git and GitHub</li><li>Data governance and GDPR</li>
+    </ul>
+  </div>
+</section>
+
+<section id="latest">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="n">02</span><h2>Latest <em>news</em></h2></div>
+    <div class="news reveal">
+      <article>
+        <div class="date">December 2026</div>
+        <h3>3rd place at the AEYA New Leaders Lab Hackathon</h3>
+        <p>With Memory Chilapondwa, Vincent Phiri and Emma Francis, I pitched Grow to Earn Malawi (GEM) at LUANAR Bunda Campus and placed 3rd among Cohort 1 teams.</p>
+      </article>
+      <article>
+        <div class="date">December 2026</div>
+        <h3>Graduated from the AEYA New Leaders Lab</h3>
+        <p>Completed 120 hours of leadership, communication and design thinking training with the Africa-Europe Youth Academy, supported by the European Union.</p>
+      </article>
+      <article>
+        <div class="date">December 2026</div>
+        <h3>Learning Planet Youth Design Challenge Ambassador</h3>
+        <p>Now helping young people in Malawi and across Africa discover the challenge and turn ideas for better education into real projects.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="work" style="padding-top:20px">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="n">03</span><h2>Selected <em>work</em></h2></div>
+    <div class="projects">
+      <div class="proj reveal">
+        <div class="idx">01</div>
+        <div><h3>Grow to Earn Malawi (GEM)</h3><span class="tag">3rd place, AEYA Hackathon 2026</span></div>
         <div>
-          <button class="btn-primary" onclick="sendEmail()">Send Message →</button>
+          <p>A youth-led urban agriculture cooperative that turns backyards and small spaces into income for unemployed young people, through agribusiness training, bulk selling and group savings. I led the agribusiness model and data work, including a KoboToolbox survey of 32 young people across 12 districts that reshaped the design.</p>
+          <div class="stack"><span>KoboToolbox</span><span>Survey design</span><span>Business model canvas</span><span>Financial modelling</span></div>
+        </div>
+      </div>
+      <div class="proj reveal">
+        <div class="idx">02</div>
+        <div><h3>EmpowerBros Youth Project</h3><span class="tag">USAID Top 50 of 4,300</span></div>
+        <div>
+          <p>A peer-led youth well-being initiative recognised by USAID and the Learning Planet Institute. I designed the KPI framework, baseline assessments and stakeholder visualisations, and I am refining the model before reaching more rural secondary schools.</p>
+          <div class="stack"><span>Python</span><span>Power BI</span><span>M&amp;E</span><span>Vercel</span></div>
+          <div class="plinks"><a href="https://empowerbros-kappa.vercel.app" target="_blank" rel="noopener">Live site</a><a href="https://projects.learning-planet.org/projects/empowerbros-rebuilding-peer-led-mental-health/summary" target="_blank" rel="noopener">Youth Design Challenge</a></div>
+        </div>
+      </div>
+      <div class="proj reveal">
+        <div class="idx">03</div>
+        <div><h3>Empower AI Pulse</h3><span class="tag">UNFPA HackLab submission</span></div>
+        <div>
+          <p>A service concept for adolescent girls in climate-affected districts, starting in Chikwawa. Girls reach support through SMS, voice and trained peer educators, and human-verified alerts reach responders. I built the working service website and the evidence-based pitch.</p>
+          <div class="stack"><span>Product design</span><span>HTML, CSS, JavaScript</span><span>SMS and voice channels</span><span>Vercel</span></div>
+          <div class="plinks"><a href="https://github.com/kwawachi/pulse-demo" target="_blank" rel="noopener">Source code</a></div>
+        </div>
+      </div>
+      <div class="proj reveal">
+        <div class="idx">04</div>
+        <div><h3>USSD market alerts for a farmers' cooperative</h3><span class="tag">MSc Data Science project</span></div>
+        <div>
+          <p>Worked with a farmers' cooperative to build a USSD system that tells buyers when produce is ready for sale. It runs on any phone, with no internet or smartphone needed.</p>
+          <div class="stack"><span>USSD</span><span>Databases</span><span>User research</span></div>
+        </div>
+      </div>
+      <div class="proj reveal">
+        <div class="idx">05</div>
+        <div><h3>CARP-E AI: groundnut disease detection</h3><span class="tag">LUANAR ACE II research grant</span></div>
+        <div>
+          <p>A deep learning classifier (VGG16 and ResNet) trained on more than 5,000 images to detect groundnut disease, designed to run offline in low-connectivity rural areas.</p>
+          <div class="stack"><span>Python</span><span>TensorFlow</span><span>Keras</span><span>OpenCV</span><span>CNNs</span></div>
+          <div class="plinks"><a href="https://github.com/kwawachi/carpe-ai" target="_blank" rel="noopener">Repository</a></div>
+        </div>
+      </div>
+      <div class="proj reveal">
+        <div class="idx">06</div>
+        <div><h3>Women's health insurance in Malawi</h3><span class="tag">BSc thesis</span></div>
+        <div>
+          <p>An econometric demand analysis of the 2019 Malawi DHS, showing how media exposure and demographic factors shape women's uptake of private health insurance.</p>
+          <div class="stack"><span>R</span><span>STATA</span><span>Logistic regression</span><span>Econometrics</span></div>
+          <div class="plinks"><a href="https://github.com/kwawachi/malawi-dhs-analysis" target="_blank" rel="noopener">Repository</a></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════ FOOTER ═══════════════ -->
+<section class="dark" id="experience">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="n">04</span><h2>Where I've <em>worked</em></h2></div>
+    <div class="xp">
+      <div class="job reveal">
+        <div class="when"><b>Apr 2026 to present</b>Lilongwe, Malawi</div>
+        <div><h3>Research Associate Intern</h3><div class="org">Institute for Rural Development</div>
+          <ul><li>Turn large consultancy calls into structured, fundable proposals for management and donors.</li><li>Design data collection instruments and coordinate field operations with audit-ready records.</li><li>Train field teams on data capture apps, quality checks and data management.</li></ul></div>
+      </div>
+      <div class="job reveal">
+        <div class="when"><b>Aug 2025 to present</b>Hybrid, Blantyre and Lilongwe</div>
+        <div><h3>Junior Data Scientist</h3><div class="org">The Pangolins</div>
+          <ul><li>Build and deploy machine learning models for predictive analytics and risk assessment.</li><li>Design SQL databases and ETL pipelines with GDPR-compliant data quality.</li><li>Create Power BI and Tableau dashboards that turn analysis into management decisions.</li></ul></div>
+      </div>
+      <div class="job reveal">
+        <div class="when"><b>Aug 2025 to Nov 2025</b>Lilongwe, Malawi</div>
+        <div><h3>Data Collection Officer</h3><div class="org">Makoka and Associates, Malawi National Social Registry</div>
+          <ul><li>Achieved the highest household coverage on the project and received a formal performance award.</li><li>Used GPS-enabled tools for spatial tracking and consistency checks across rural districts.</li><li>Cleaned and verified data before submission across the full project.</li></ul></div>
+      </div>
+      <div class="job reveal">
+        <div class="when"><b>Jul 2024 to Dec 2024</b>Chikwawa, Malawi</div>
+        <div><h3>Research Assistant, SMARTEX Project</h3><div class="org">LUANAR Directorate of Research and Outreach</div>
+          <ul><li>Improved dataset accuracy by 90% using SurveyCTO and systematic cleaning.</li><li>Collected household data across irrigation scheme participants.</li></ul></div>
+      </div>
+      <div class="job reveal">
+        <div class="when"><b>Feb 2024 to present</b>Remote</div>
+        <div><h3>Global Youth Ambassador</h3><div class="org">Theirworld</div>
+          <ul><li>MEL lead for the climate task team, designing monitoring frameworks and tracking education and climate indicators.</li><li>Take part in international policy discussions on ICT4D and digital inclusion.</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="n">05</span><h2>Education</h2></div>
+    <div class="edu">
+      <div class="card inv reveal">
+        <span class="lvl">Master's, in progress</span><span class="yr">2024 to now</span>
+        <h3>MSc Applied Data Science</h3>
+        <div class="school">Lilongwe University of Agriculture and Natural Resources (LUANAR)</div>
+        <div class="stack"><span>Machine learning</span><span>Big data analytics</span><span>Advanced DBMS</span><span>Deep learning</span><span>Econometric modelling</span></div>
+      </div>
+      <div class="card reveal">
+        <span class="lvl">Bachelor's</span><span class="yr">2019 to 2024</span>
+        <h3>BSc Development Economics</h3>
+        <div class="school">Lilongwe University of Agriculture and Natural Resources (LUANAR)</div>
+        <div class="stack"><span>Econometrics</span><span>Statistics</span><span>Financial accounting</span><span>Health economics</span><span>Research methods</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="certificates">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="n">06</span><h2>Certificates <em>and awards</em></h2></div>
+    <div class="tickets">
+      <div class="ticket hl reveal"><span class="badge">New</span><span class="yr">2026</span><h3>3rd Place, AEYA New Leaders Lab Hackathon</h3><div class="by">Africa-Europe Youth Academy · Grow to Earn Malawi</div></div>
+      <div class="ticket hl reveal"><span class="badge">New</span><span class="yr">2026</span><h3>Certificate of Training Completion, New Leaders Lab Cohort 1</h3><div class="by">AEYA and LUANAR CCEPD · 120 hours</div></div>
+      <div class="ticket hl reveal"><span class="badge">New</span><span class="yr">2026</span><h3>Learning Planet Youth Design Challenge Ambassador</h3><div class="by">Learning Planet Institute</div></div>
+      <div class="ticket reveal"><span class="yr">2025</span><h3>Academic Mentor</h3><div class="by">LUANAR · supporting undergraduates in data science</div></div>
+      <div class="ticket reveal"><span class="yr">2025</span><h3>Performance Award, highest household coverage</h3><div class="by">Makoka and Associates · National Social Registry</div></div>
+      <div class="ticket reveal"><span class="yr">2025</span><h3>ACE II AF-APA Research Grant</h3><div class="by">LUANAR · CARP-E AI</div></div>
+      <div class="ticket reveal"><span class="yr">2025</span><h3>Research Data Management</h3><div class="by">Elwazi OpenData Platform</div></div>
+      <div class="ticket reveal"><span class="yr">2025</span><h3>Data Collection and Machine Learning Workshop</h3><div class="by">LUANAR</div></div>
+      <div class="ticket reveal"><span class="yr">2025</span><h3>Data Science Hackathon</h3><div class="by">LUANAR</div></div>
+      <div class="ticket reveal"><span class="yr">2024</span><h3>USAID Youth Well-Being Prize, Top 50 Finalist</h3><div class="by">From 4,300 global applications · EmpowerBros</div></div>
+      <div class="ticket reveal"><span class="yr">2024</span><h3>Learning Planet Youth Design Challenge, Top 60</h3><div class="by">From 3,200 global registrations · EmpowerBros</div></div>
+      <div class="ticket reveal"><span class="yr">2024</span><h3>Global Youth Ambassador</h3><div class="by">Theirworld</div></div>
+      <div class="ticket reveal"><span class="yr">2024</span><h3>Safe Use Ambassador Program</h3><div class="by">Bayer</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="github">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="n">07</span><h2>On <em>GitHub</em></h2></div>
+    <div class="repos" id="repos" aria-live="polite"></div>
+    <p class="gh-note reveal">See everything at <a href="https://github.com/kwawachi" target="_blank" rel="noopener"><b>github.com/kwawachi</b></a>.</p>
+  </div>
+</section>
+
+<section class="dark contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="n">08</span></div>
+    <h2 class="reveal">Let's build<br><em>something.</em></h2>
+    <div class="contact-grid">
+      <ul class="clist reveal">
+        <li><a href="mailto:christopherchisi07@gmail.com"><span><small>Email</small>christopherchisi07@gmail.com</span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://linkedin.com/in/christopherchisi" target="_blank" rel="noopener"><span><small>LinkedIn</small>in/christopherchisi</span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/kwawachi" target="_blank" rel="noopener"><span><small>GitHub</small>kwawachi</span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://wa.me/265990374881" target="_blank" rel="noopener"><span><small>WhatsApp or call</small>+265 99 037 48 81</span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="assets/resume.pdf" download><span><small>Curriculum vitae</small>Download CV (PDF)</span><span aria-hidden="true">↓</span></a></li>
+      </ul>
+      <form class="reveal" id="cform">
+        <div><label for="n">Name</label><input id="n" name="name" required autocomplete="name"></div>
+        <div><label for="e">Email</label><input id="e" name="email" type="email" required autocomplete="email"></div>
+        <div><label for="m">Message</label><textarea id="m" name="message" required></textarea></div>
+        <button class="btn" type="submit">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
 <footer>
-  <div class="footer-copy">
-    © 2026 <span>Christopher Kwawa Chisi</span> · Lilongwe, Malawi 🇲🇼
-  </div>
-  <div class="footer-socials">
-    <a class="social-btn" href="https://github.com/kwawachi" target="_blank">GitHub</a>
-    <a class="social-btn" href="https://linkedin.com/in/christopherchisi" target="_blank">LinkedIn</a>
-    <a class="social-btn" href="mailto:christopherchisi07@gmail.com">Email</a>
-    <a class="social-btn" href="https://empowerbros-kappa.vercel.app" target="_blank">EmpowerBros</a>
-  </div>
+  <div class="wrap"><span>© 2026 Christopher Kwawa Chisi · Lilongwe, Malawi</span><a href="#top">Back to top ↑</a></div>
 </footer>
 
-<!-- ═══════════════ JS ═══════════════ -->
 <script>
-/* ── Cursor ── */
-const cursor = document.getElementById('cursor');
-const ring = document.getElementById('cursorRing');
-let mx = 0, my = 0, rx = 0, ry = 0;
-document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-(function animCursor() {
-  rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15;
-  cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
-  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-  requestAnimationFrame(animCursor);
+// mobile menu
+const btn=document.querySelector('.menu-btn'), links=document.getElementById('navlinks');
+btn.addEventListener('click',()=>{const o=links.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'Close':'Menu'});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');btn.setAttribute('aria-expanded',false);btn.textContent='Menu'}));
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// contact form opens the visitor's email app
+document.getElementById('cform').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  const body=encodeURIComponent(f.message.value+'\n\n'+f.name.value+' ('+f.email.value+')');
+  location.href='mailto:christopherchisi07@gmail.com?subject='+encodeURIComponent('Hello from '+f.name.value)+'&body='+body;
+});
+
+// latest public repositories
+(async()=>{
+  const box=document.getElementById('repos');
+  try{
+    const r=await fetch('https://api.github.com/users/kwawachi/repos?sort=updated&per_page=6');
+    if(!r.ok) throw 0;
+    const repos=(await r.json()).filter(x=>!x.fork&&x.name!=='kwawachi.github.io').slice(0,6);
+    if(!repos.length) throw 0;
+    box.innerHTML=repos.map(x=>`<a class="repo" href="${x.html_url}" target="_blank" rel="noopener"><b>${x.name}</b><p>${(x.description||'No description yet.').replace(/</g,'&lt;')}</p><small>${x.language||'Code'} · updated ${new Date(x.updated_at).toLocaleDateString('en-GB',{month:'short',year:'numeric'})}</small></a>`).join('');
+  }catch(_){box.innerHTML='<p style="padding:24px">Repositories could not load right now. Visit github.com/kwawachi to see them.</p>'}
 })();
-document.querySelectorAll('a,button,.proj-card,.exp-tab').forEach(el => {
-  el.addEventListener('mouseenter', () => { cursor.style.width = '18px'; cursor.style.height = '18px'; ring.style.width = '50px'; ring.style.height = '50px'; });
-  el.addEventListener('mouseleave', () => { cursor.style.width = '10px'; cursor.style.height = '10px'; ring.style.width = '36px'; ring.style.height = '36px'; });
-});
-
-/* ── Typing SVG ── */
-const lines = [
-  'Data Analyst',
-  'Junior Data Scientist',
-  'ML & Predictive Analytics',
-  'Power BI / Tableau Engineer',
-  'ETL Pipeline Builder',
-  'USAID Prize Finalist 🌍',
-];
-let li = 0, ci = 0, deleting = false;
-const el = document.getElementById('typed-text');
-function type() {
-  const w = lines[li];
-  if (!deleting) {
-    el.textContent = w.slice(0, ++ci);
-    if (ci === w.length) { deleting = true; setTimeout(type, 2000); return; }
-  } else {
-    el.textContent = w.slice(0, --ci);
-    if (ci === 0) { deleting = false; li = (li + 1) % lines.length; }
-  }
-  setTimeout(type, deleting ? 40 : 80);
-}
-type();
-
-/* ── Scroll reveal ── */
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
-}, { threshold: 0.1 });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-/* ── Experience tabs ── */
-document.querySelectorAll('.exp-tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.exp-tab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.exp-panel').forEach(p => p.classList.remove('active'));
-    tab.classList.add('active');
-    document.getElementById('panel-' + tab.dataset.panel).classList.add('active');
-  });
-});
-
-/* ── Nav scroll shrink ── */
-window.addEventListener('scroll', () => {
-  const nav = document.querySelector('nav');
-  nav.style.padding = window.scrollY > 40 ? '0.7rem 3rem' : '1.2rem 3rem';
-});
-
-/* ── Contact form mailto ── */
-function sendEmail() {
-  const inputs = document.querySelectorAll('.contact-form input, .contact-form textarea');
-  const [name, email, subject, message] = [...inputs].map(i => encodeURIComponent(i.value));
-  window.location.href = `mailto:christopherchisi07@gmail.com?subject=${subject}&body=From: ${name} (${email})%0A%0A${message}`;
-}
 </script>
-
 </body>
 </html>
