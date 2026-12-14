@@ -154,6 +154,14 @@ h2 em{font-style:italic}
 .ticket.hl .by{color:#bbb;border-color:var(--paper)}
 .ticket .badge{position:absolute;top:22px;right:22px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:1px solid currentColor;padding:2px 8px}
 
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:56px}
+.cert{display:block;text-decoration:none;color:var(--paper);border:1px solid #333;background:#141414}
+.cert img{width:100%;aspect-ratio:1.414;object-fit:contain;background:#fff;filter:grayscale(1);transition:filter .5s}
+.cert:hover img,.cert:focus-visible img{filter:grayscale(0)}
+.cert span{display:block;padding:16px 18px;font-size:13.5px;color:#aaa}
+.cert span b{display:block;color:var(--paper);font-size:16px;margin-bottom:2px}
+@media (max-width:900px){.gallery{grid-template-columns:1fr}}
+
 /* github */
 .repos{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1.5px solid var(--ink);border-left:1px solid var(--line)}
 .repo{padding:24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;display:flex;flex-direction:column;min-height:150px;transition:background .2s,color .2s}
@@ -235,7 +243,7 @@ footer a{text-decoration:none}
       <p class="lede load">Data scientist and development economist from Malawi. I turn messy field data into <b>evidence people can act on</b>, and I build youth-led projects in agriculture, health and employment.</p>
       <div class="cta load">
         <a class="btn fill" href="#work">See my work</a>
-        <a class="btn" href="assets/resume.pdf" download>Download CV</a>
+        <a class="btn" href="assets/Christopher-Kwawa-Chisi-Resume.pdf" download>Download resume</a>
       </div>
     </div>
     <div class="portrait" aria-label="Portrait of Christopher Kwawa Chisi">
@@ -263,18 +271,18 @@ footer a{text-decoration:none}
       <p class="big reveal">I believe good data should <em>change something</em> for the people it describes.</p>
       <div class="body reveal">
         <p>I am completing an <b>MSc in Applied Data Science at LUANAR</b>, building on a <b>BSc in Development Economics</b>. My work sits between rigorous statistics and practical engineering: offline-first CNN models for Malawian farmers, SQL-backed ETL pipelines, and dashboards that managers actually use.</p>
-        <p>As a <b>Junior Data Scientist at The Pangolins</b>, I build predictive and risk models, design GDPR-compliant pipelines and produce Power BI and Tableau dashboards. As a <b>Research Associate Intern at the Institute for Rural Development</b>, I turn large consultancy calls into clear, fundable proposals.</p>
-        <p>Outside work, I build youth-led projects. I founded EmpowerBros, I am a <b>Learning Planet Youth Design Challenge Ambassador</b> and a <b>Theirworld Global Youth Ambassador</b>, and my team took <b>3rd place at the AEYA New Leaders Lab Hackathon</b> with Grow to Earn Malawi.</p>
+        <p>I am an <b>Early Career Faculty Researcher</b> in LUANAR's EU-funded Greening and Growing Malawi programme, a <b>Research Associate Intern at the Institute for Rural Development</b> and an <b>Academic Mentor at LUANAR</b>. Before that, I was a <b>Junior Data Scientist at The Pangolins</b>, building analytics workflows and BI dashboards.</p>
+        <p>Outside work, I build youth-led projects. I co-founded EmpowerBros and built its Empower AI chatbot, I am a <b>Learning Planet Youth Design Challenge Ambassador</b> and micro-grant winner, a <b>Theirworld Global Youth Ambassador</b>, and my team took <b>3rd place at the AEYA New Leaders Lab Hackathon</b> with Grow to Earn Malawi.</p>
       </div>
     </div>
     <div class="stats reveal">
-      <div class="stat"><b>4+</b><span>years of data and research experience</span></div>
+      <div class="stat"><b>150+</b><span>smallholder households surveyed in the field</span></div>
       <div class="stat"><b>Top 50</b><span>USAID Youth Well-Being Prize, from 4,300 applications</span></div>
       <div class="stat"><b>3rd</b><span>AEYA New Leaders Lab Hackathon 2026</span></div>
       <div class="stat"><b>120</b><span>hours of AEYA leadership training</span></div>
     </div>
     <ul class="chips reveal" aria-label="Skills">
-      <li>Python</li><li>R</li><li>SQL</li><li>STATA</li><li>SPSS</li><li>TensorFlow and Keras</li><li>scikit-learn</li><li>pandas and NumPy</li><li>OpenCV</li><li>Power BI</li><li>Tableau</li><li>Excel</li><li>PostgreSQL</li><li>ETL pipelines</li><li>KoboToolbox</li><li>SurveyCTO</li><li>USSD systems</li><li>Git and GitHub</li><li>Data governance and GDPR</li>
+      <li>Python</li><li>PyTorch</li><li>R</li><li>SQL</li><li>STATA</li><li>SPSS</li><li>TensorFlow and Keras</li><li>scikit-learn</li><li>pandas and NumPy</li><li>OpenCV</li><li>Power BI</li><li>Tableau</li><li>Excel</li><li>PostgreSQL</li><li>ETL pipelines</li><li>KoboToolbox</li><li>ODK</li><li>SurveyCTO</li><li>NVivo</li><li>HuggingFace</li><li>USSD systems</li><li>Git and GitHub</li><li>Data governance and GDPR</li>
     </ul>
   </div>
 </section>
@@ -286,17 +294,17 @@ footer a{text-decoration:none}
       <article>
         <div class="date">December 2026</div>
         <h3>3rd place at the AEYA New Leaders Lab Hackathon</h3>
-        <p>With Memory Chilapondwa, Vincent Phiri and Emma Francis, I pitched Grow to Earn Malawi (GEM) at LUANAR Bunda Campus and placed 3rd among Cohort 1 teams.</p>
+        <p>With Memory Chilapondwa, Vincent Phiri and Emma Francis, I pitched Grow to Earn Malawi (GEM) at LUANAR Bunda Campus and completed 120 hours of AEYA leadership training.</p>
       </article>
       <article>
-        <div class="date">December 2026</div>
-        <h3>Graduated from the AEYA New Leaders Lab</h3>
-        <p>Completed 120 hours of leadership, communication and design thinking training with the Africa-Europe Youth Academy, supported by the European Union.</p>
+        <div class="date">October 2026</div>
+        <h3>Early Career Faculty Researcher at LUANAR</h3>
+        <p>Selected for the EU-funded Greening and Growing Malawi mentorship programme, doing participatory action research on agricultural value chains. Also completed Introduction to Responsible AI.</p>
       </article>
       <article>
-        <div class="date">December 2026</div>
-        <h3>Learning Planet Youth Design Challenge Ambassador</h3>
-        <p>Now helping young people in Malawi and across Africa discover the challenge and turn ideas for better education into real projects.</p>
+        <div class="date">July 2026</div>
+        <h3>LPYDC Finalist, Ambassador and micro-grant</h3>
+        <p>The Learning Planet Institute awarded EmpowerBros special distinction in the 2025–2026 Youth Design Challenge, with a micro-grant and the Ambassador title.</p>
       </article>
     </div>
   </div>
@@ -316,10 +324,10 @@ footer a{text-decoration:none}
       </div>
       <div class="proj reveal">
         <div class="idx">02</div>
-        <div><h3>EmpowerBros Youth Project</h3><span class="tag">USAID Top 50 of 4,300</span></div>
+        <div><h3>EmpowerBros Youth Project</h3><span class="tag">USAID Top 50 · LPYDC micro-grant</span></div>
         <div>
-          <p>A peer-led youth well-being initiative recognised by USAID and the Learning Planet Institute. I designed the KPI framework, baseline assessments and stakeholder visualisations, and I am refining the model before reaching more rural secondary schools.</p>
-          <div class="stack"><span>Python</span><span>Power BI</span><span>M&amp;E</span><span>Vercel</span></div>
+          <p>A youth mental health initiative I co-founded, reaching 80 young people through peer support circles. I built Empower AI, a peer support chatbot, and the web platform launched in April 2026, and designed the M&amp;E framework. Recognised by USAID and as a Learning Planet Youth Design Challenge finalist and micro-grant winner.</p>
+          <div class="stack"><span>Chatbot</span><span>Python</span><span>Power BI</span><span>M&amp;E</span><span>Vercel</span></div>
           <div class="plinks"><a href="https://empowerbros-kappa.vercel.app" target="_blank" rel="noopener">Live site</a><a href="https://projects.learning-planet.org/projects/empowerbros-rebuilding-peer-led-mental-health/summary" target="_blank" rel="noopener">Youth Design Challenge</a></div>
         </div>
       </div>
@@ -342,6 +350,14 @@ footer a{text-decoration:none}
       </div>
       <div class="proj reveal">
         <div class="idx">05</div>
+        <div><h3>DataFarming AI</h3><span class="tag">In development</span></div>
+        <div>
+          <p>Fuses satellite environmental data with mental health signals to understand and support the wellbeing of young farmers.</p>
+          <div class="stack"><span>Remote sensing</span><span>Python</span><span>Machine learning</span></div>
+        </div>
+      </div>
+      <div class="proj reveal">
+        <div class="idx">06</div>
         <div><h3>CARP-E AI: groundnut disease detection</h3><span class="tag">LUANAR ACE II research grant</span></div>
         <div>
           <p>A deep learning classifier (VGG16 and ResNet) trained on more than 5,000 images to detect groundnut disease, designed to run offline in low-connectivity rural areas.</p>
@@ -350,7 +366,15 @@ footer a{text-decoration:none}
         </div>
       </div>
       <div class="proj reveal">
-        <div class="idx">06</div>
+        <div class="idx">07</div>
+        <div><h3>Mental health trends in Malawi phone surveys</h3><span class="tag">Data analysis</span></div>
+        <div>
+          <p>An analysis of Malawi High Frequency Phone Survey data from 2020 to 2024, tracking how mental health indicators changed over time.</p>
+          <div class="stack"><span>Python</span><span>Survey data</span><span>Visualisation</span></div>
+        </div>
+      </div>
+      <div class="proj reveal">
+        <div class="idx">08</div>
         <div><h3>Women's health insurance in Malawi</h3><span class="tag">BSc thesis</span></div>
         <div>
           <p>An econometric demand analysis of the 2019 Malawi DHS, showing how media exposure and demographic factors shape women's uptake of private health insurance.</p>
@@ -367,29 +391,49 @@ footer a{text-decoration:none}
     <div class="eyebrow reveal"><span class="n">04</span><h2>Where I've <em>worked</em></h2></div>
     <div class="xp">
       <div class="job reveal">
+        <div class="when"><b>Oct 2026 to present</b>Lilongwe, Malawi</div>
+        <div><h3>Early Career Faculty Researcher</h3><div class="org">LUANAR · UCHI PAR Mentorship, Greening and Growing Malawi (EU-funded)</div>
+          <ul><li>Selected for a competitive mentorship programme for early-career researchers.</li><li>Conducting participatory action research on agricultural value chains and natural resource management, leading to a publication and a policy brief.</li></ul></div>
+      </div>
+      <div class="job reveal">
+        <div class="when"><b>Sep 2026 to Dec 2026</b>Malawi</div>
+        <div><h3>Participant, New Leaders Lab</h3><div class="org">Africa-Europe Youth Academy (Expertise France and AICS)</div>
+          <ul><li>Completed 120 hours of leadership and project design training with young leaders from across Sub-Saharan Africa.</li><li>Placed 3rd at the closing hackathon with Grow to Earn Malawi.</li></ul></div>
+      </div>
+      <div class="job reveal">
         <div class="when"><b>Apr 2026 to present</b>Lilongwe, Malawi</div>
         <div><h3>Research Associate Intern</h3><div class="org">Institute for Rural Development</div>
-          <ul><li>Turn large consultancy calls into structured, fundable proposals for management and donors.</li><li>Design data collection instruments and coordinate field operations with audit-ready records.</li><li>Train field teams on data capture apps, quality checks and data management.</li></ul></div>
+          <ul><li>Write technical proposals for development projects and support evaluation studies.</li><li>Code and analyse qualitative data in NVivo, and report to management and donor partners.</li><li>Liaise with government departments, NGOs and community stakeholders.</li></ul></div>
       </div>
       <div class="job reveal">
-        <div class="when"><b>Aug 2025 to present</b>Hybrid, Blantyre and Lilongwe</div>
+        <div class="when"><b>Feb 2026 to Jul 2026</b>Lilongwe, Malawi</div>
+        <div><h3>Graduate Teaching Assistant</h3><div class="org">Department of Agriculture and Applied Economics, LUANAR</div>
+          <ul><li>Supported teaching and tutoring in Health Economics, Food Policy and Statistics for Economists.</li><li>Marked scripts and invigilated examinations.</li></ul></div>
+      </div>
+      <div class="job reveal">
+        <div class="when"><b>Oct 2025 to present</b>Lilongwe, Malawi</div>
+        <div><h3>Academic Mentor</h3><div class="org">LUANAR Academic Mentorship Program</div>
+          <ul><li>Mentor undergraduates one to one in quantitative research methods, statistics and research design.</li></ul></div>
+      </div>
+      <div class="job reveal">
+        <div class="when"><b>Aug 2025 to Apr 2026</b>Hybrid, Malawi</div>
         <div><h3>Junior Data Scientist</h3><div class="org">The Pangolins</div>
-          <ul><li>Build and deploy machine learning models for predictive analytics and risk assessment.</li><li>Design SQL databases and ETL pipelines with GDPR-compliant data quality.</li><li>Create Power BI and Tableau dashboards that turn analysis into management decisions.</li></ul></div>
+          <ul><li>Carried out systems and business analytics and analysed service performance.</li><li>Designed data workflows and built Business Intelligence dashboards for management decisions.</li></ul></div>
       </div>
       <div class="job reveal">
-        <div class="when"><b>Aug 2025 to Nov 2025</b>Lilongwe, Malawi</div>
-        <div><h3>Data Collection Officer</h3><div class="org">Makoka and Associates, Malawi National Social Registry</div>
-          <ul><li>Achieved the highest household coverage on the project and received a formal performance award.</li><li>Used GPS-enabled tools for spatial tracking and consistency checks across rural districts.</li><li>Cleaned and verified data before submission across the full project.</li></ul></div>
+        <div class="when"><b>Aug 2025 to Oct 2025</b>Ntcheu, Malawi</div>
+        <div><h3>Data Collection Officer</h3><div class="org">Makoka and Associates, Malawi Social Registry</div>
+          <ul><li>Collected socio-economic data for thousands of households on tablets using ODK, with 99 percent data accuracy.</li><li>Achieved the highest household coverage on the project and received a performance award.</li></ul></div>
       </div>
       <div class="job reveal">
         <div class="when"><b>Jul 2024 to Dec 2024</b>Chikwawa, Malawi</div>
         <div><h3>Research Assistant, SMARTEX Project</h3><div class="org">LUANAR Directorate of Research and Outreach</div>
-          <ul><li>Improved dataset accuracy by 90% using SurveyCTO and systematic cleaning.</li><li>Collected household data across irrigation scheme participants.</li></ul></div>
+          <ul><li>Surveyed more than 150 smallholder households on irrigation, land tenure and climate resilience.</li><li>Raised dataset accuracy from 70 to 90 percent with new quality assurance protocols.</li></ul></div>
       </div>
       <div class="job reveal">
         <div class="when"><b>Feb 2024 to present</b>Remote</div>
-        <div><h3>Global Youth Ambassador</h3><div class="org">Theirworld</div>
-          <ul><li>MEL lead for the climate task team, designing monitoring frameworks and tracking education and climate indicators.</li><li>Take part in international policy discussions on ICT4D and digital inclusion.</li></ul></div>
+        <div><h3>Global Youth Ambassador</h3><div class="org">Theirworld, Climate Task Team M&amp;E Lead</div>
+          <ul><li>Design monitoring procedures and data systems for a global youth-led climate action team.</li></ul></div>
       </div>
     </div>
   </div>
@@ -400,16 +444,18 @@ footer a{text-decoration:none}
     <div class="eyebrow reveal"><span class="n">05</span><h2>Education</h2></div>
     <div class="edu">
       <div class="card inv reveal">
-        <span class="lvl">Master's, in progress</span><span class="yr">2024 to now</span>
+        <span class="lvl">Master's, expected May 2027</span><span class="yr">2024 to 2027</span>
         <h3>MSc Applied Data Science</h3>
         <div class="school">Lilongwe University of Agriculture and Natural Resources (LUANAR)</div>
-        <div class="stack"><span>Machine learning</span><span>Big data analytics</span><span>Advanced DBMS</span><span>Deep learning</span><span>Econometric modelling</span></div>
+        <div class="stack"><span>Machine learning</span><span>Deep learning</span><span>Big data analytics</span><span>Advanced DBMS</span><span>Research methods</span></div>
+        <p style="margin-top:16px;font-size:15px;color:#ccc">Thesis: inter-seasonal dry spell risk and smallholder farmers' crop choices in Malawi.</p>
       </div>
       <div class="card reveal">
         <span class="lvl">Bachelor's</span><span class="yr">2019 to 2024</span>
         <h3>BSc Development Economics</h3>
         <div class="school">Lilongwe University of Agriculture and Natural Resources (LUANAR)</div>
         <div class="stack"><span>Econometrics</span><span>Statistics</span><span>Financial accounting</span><span>Health economics</span><span>Research methods</span></div>
+        <p style="margin-top:16px;font-size:15px;color:#444">Thesis: media and demographic factors in women's demand for private health insurance in Malawi.</p>
       </div>
     </div>
   </div>
@@ -418,18 +464,22 @@ footer a{text-decoration:none}
 <section class="dark" id="certificates">
   <div class="wrap">
     <div class="eyebrow reveal"><span class="n">06</span><h2>Certificates <em>and awards</em></h2></div>
+    <div class="gallery">
+      <a class="cert reveal" href="assets/certificates/lpydc-finalist-ambassador-2026.pdf" target="_blank" rel="noopener"><img src="assets/certificates/lpydc-finalist-ambassador-2026.jpg" alt="Learning Planet Youth Design Challenge 2025 to 2026 Finalist Programme certificate"><span><b>LPYDC Finalist, Ambassador and micro-grant</b>Learning Planet Institute · July 2026</span></a>
+      <a class="cert reveal" href="assets/certificates/responsible-ai-2026.pdf" target="_blank" rel="noopener"><img src="assets/certificates/responsible-ai-2026.jpg" alt="Introduction to Responsible AI certificate"><span><b>Introduction to Responsible AI</b>Global Center on AI Governance · October 2026</span></a>
+      <a class="cert reveal" href="assets/certificates/elwazi-research-data-management-2025.pdf" target="_blank" rel="noopener"><img src="assets/certificates/elwazi-research-data-management-2025.jpg" alt="eLwazi Research Data Management certificate of completion"><span><b>Research Data Management</b>eLwazi Open Data Science Platform · 2025</span></a>
+    </div>
     <div class="tickets">
       <div class="ticket hl reveal"><span class="badge">New</span><span class="yr">2026</span><h3>3rd Place, AEYA New Leaders Lab Hackathon</h3><div class="by">Africa-Europe Youth Academy · Grow to Earn Malawi</div></div>
-      <div class="ticket hl reveal"><span class="badge">New</span><span class="yr">2026</span><h3>Certificate of Training Completion, New Leaders Lab Cohort 1</h3><div class="by">AEYA and LUANAR CCEPD · 120 hours</div></div>
-      <div class="ticket hl reveal"><span class="badge">New</span><span class="yr">2026</span><h3>Learning Planet Youth Design Challenge Ambassador</h3><div class="by">Learning Planet Institute</div></div>
-      <div class="ticket reveal"><span class="yr">2025</span><h3>Academic Mentor</h3><div class="by">LUANAR · supporting undergraduates in data science</div></div>
-      <div class="ticket reveal"><span class="yr">2025</span><h3>Performance Award, highest household coverage</h3><div class="by">Makoka and Associates · National Social Registry</div></div>
+      <div class="ticket hl reveal"><span class="badge">New</span><span class="yr">2026</span><h3>Certificate of Completion, AEYA New Leaders Lab</h3><div class="by">120 hours · Cohort 1</div></div>
+      <div class="ticket hl reveal"><span class="badge">New</span><span class="yr">2026</span><h3>Early Career Faculty Researcher selection</h3><div class="by">LUANAR · Greening and Growing Malawi</div></div>
+      <div class="ticket reveal"><span class="yr">2026</span><h3>Future of AI</h3><div class="by">BlueDot</div></div>
+      <div class="ticket reveal"><span class="yr">2025</span><h3>Academic Mentor</h3><div class="by">LUANAR</div></div>
+      <div class="ticket reveal"><span class="yr">2025</span><h3>Performance Award, highest household coverage</h3><div class="by">Makoka and Associates</div></div>
       <div class="ticket reveal"><span class="yr">2025</span><h3>ACE II AF-APA Research Grant</h3><div class="by">LUANAR · CARP-E AI</div></div>
-      <div class="ticket reveal"><span class="yr">2025</span><h3>Research Data Management</h3><div class="by">Elwazi OpenData Platform</div></div>
       <div class="ticket reveal"><span class="yr">2025</span><h3>Data Collection and Machine Learning Workshop</h3><div class="by">LUANAR</div></div>
       <div class="ticket reveal"><span class="yr">2025</span><h3>Data Science Hackathon</h3><div class="by">LUANAR</div></div>
-      <div class="ticket reveal"><span class="yr">2024</span><h3>USAID Youth Well-Being Prize, Top 50 Finalist</h3><div class="by">From 4,300 global applications · EmpowerBros</div></div>
-      <div class="ticket reveal"><span class="yr">2024</span><h3>Learning Planet Youth Design Challenge, Top 60</h3><div class="by">From 3,200 global registrations · EmpowerBros</div></div>
+      <div class="ticket reveal"><span class="yr">2024</span><h3>USAID Youth Well-Being Prize, Top 50 Finalist</h3><div class="by">From 4,300 applications · EmpowerBros</div></div>
       <div class="ticket reveal"><span class="yr">2024</span><h3>Global Youth Ambassador</h3><div class="by">Theirworld</div></div>
       <div class="ticket reveal"><span class="yr">2024</span><h3>Safe Use Ambassador Program</h3><div class="by">Bayer</div></div>
     </div>
@@ -454,7 +504,7 @@ footer a{text-decoration:none}
         <li><a href="https://linkedin.com/in/christopherchisi" target="_blank" rel="noopener"><span><small>LinkedIn</small>in/christopherchisi</span><span aria-hidden="true">↗</span></a></li>
         <li><a href="https://github.com/kwawachi" target="_blank" rel="noopener"><span><small>GitHub</small>kwawachi</span><span aria-hidden="true">↗</span></a></li>
         <li><a href="https://wa.me/265990374881" target="_blank" rel="noopener"><span><small>WhatsApp or call</small>+265 99 037 48 81</span><span aria-hidden="true">↗</span></a></li>
-        <li><a href="assets/resume.pdf" download><span><small>Curriculum vitae</small>Download CV (PDF)</span><span aria-hidden="true">↓</span></a></li>
+        <li><a href="assets/Christopher-Kwawa-Chisi-Resume.pdf" download><span><small>Resume</small>Download resume (PDF)</span><span aria-hidden="true">↓</span></a></li>
       </ul>
       <form class="reveal" id="cform">
         <div><label for="n">Name</label><input id="n" name="name" required autocomplete="name"></div>
